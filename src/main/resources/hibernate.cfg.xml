@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hibernate-configuration>
+  <session-factory>
+
+    <!-- ── Dialecte SQL ───────────────────────────────────────────────── -->
+    <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+    <!-- ── Connexion JDBC ─────────────────────────────────────────────── -->
+    <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+
+    <!--
+      URL de connexion :
+        - "base"                     : nom de la base de données (à créer dans MySQL)
+        - createDatabaseIfNotExist   : crée la base si elle n'existe pas
+        - zeroDateTimeBehavior       : évite les erreurs sur les dates nulles MySQL
+        - useSSL=false               : désactive SSL (développement local)
+        - serverTimezone=UTC         : évite les erreurs de fuseau horaire
+    -->
+    <property name="hibernate.connection.url">
+      jdbc:mysql://localhost:3308/base?createDatabaseIfNotExist=true&amp;zeroDateTimeBehavior=convertToNull&amp;useSSL=false&amp;serverTimezone=UTC
+    </property>
+
+    <property name="hibernate.connection.username">root</property>
+    <property name="hibernate.connection.password"></property>
+
+    <!-- ── Logging ────────────────────────────────────────────────────── -->
+    <!-- Affiche les requêtes SQL générées dans la console -->
+    <property name="hibernate.show_sql">true</property>
+    <!-- Formate le SQL pour le rendre lisible -->
+    <property name="hibernate.format_sql">true</property>
+
+    <!-- ── DDL auto ───────────────────────────────────────────────────── -->
+    <!--
+      "update"  : crée les tables si elles n'existent pas, met à jour sinon
+      "create"  : recrée les tables à chaque démarrage (efface les données !)
+      "validate": vérifie que le schéma correspond aux entités (production)
+    -->
+    <property name="hibernate.hbm2ddl.auto">update</property>
+
+    <!-- ── Mapping des entités ────────────────────────────────────────── -->
+    <mapping class="entities.Salle"/>
+    <mapping class="entities.Machine"/>
+
+  </session-factory>
+</hibernate-configuration>
